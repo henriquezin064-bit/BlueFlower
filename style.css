@@ -1,0 +1,393 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap');
+
+:root {
+    --blue: #39aaff;
+    --cyan: #85ddff;
+    --background: #05070d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #020307;
+    color: #dcecff;
+    font-family: 'Fira Code', monospace;
+    min-height: 100vh;
+}
+
+.screen {
+    width: min(100%, 850px);
+    min-height: 100vh;
+    margin: auto;
+    padding: 18px 24px;
+    background: #05070d;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #182337;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.brand {
+    color: #a9dfff;
+    font-weight: 600;
+}
+
+.brand-icon {
+    color: #43aaff;
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.status {
+    color: #66839f;
+    font-size: 9px;
+}
+
+.status-dot {
+    display: inline-block;
+    background: #42d9a0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 8px #42d9a0;
+}
+
+.art-section {
+    padding: 20px 0 14px;
+}
+
+.art-heading,
+.art-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #57738f;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.flower-frame {
+    height: 390px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 50% 45%, #102341 0%, #070e1b 40%, #03050a 78%);
+    border: 1px solid #172941;
+    box-shadow: inset 0 0 70px #07172d;
+}
+
+#ascii-art {
+    width: 100%;
+    text-align: center;
+    white-space: pre;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(4px, 0.78vw, 7px);
+    line-height: 1.12;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 4px #168dff);
+}
+
+.glyph {
+    display: inline;
+}
+
+.scanline {
+    position: absolute;
+    z-index: 3;
+    height: 2px;
+    width: 100%;
+    top: 0;
+    background: #58c5ff;
+    box-shadow: 0 0 12px #168dff;
+    opacity: .65;
+    animation: scan 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+.corner {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-color: #55baff;
+    border-style: solid;
+    z-index: 4;
+}
+
+.corner-tl {
+    top: 8px;
+    left: 8px;
+    border-width: 1px 0 0 1px;
+}
+
+.corner-tr {
+    top: 8px;
+    right: 8px;
+    border-width: 1px 1px 0 0;
+}
+
+.corner-bl {
+    bottom: 8px;
+    left: 8px;
+    border-width: 0 0 1px 1px;
+}
+
+.corner-br {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 1px 1px 0;
+}
+
+.art-footer {
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+#percentage {
+    color: #65c6ff;
+}
+
+.editor {
+    border: 1px solid #202b3b;
+    background: #080c14;
+    overflow: hidden;
+    flex: 1;
+    min-height: 260px;
+}
+
+.editor-title {
+    height: 37px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 12px;
+    background: #101722;
+    border-bottom: 1px solid #202b3b;
+    color: #a9bcd1;
+    font-size: 10px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.window-controls i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff6262;
+}
+
+.window-controls i:nth-child(2) {
+    background: #f4c45d;
+}
+
+.window-controls i:nth-child(3) {
+    background: #4bce8b;
+}
+
+.editor-language {
+    margin-left: auto;
+    color: #59718c;
+    font-size: 9px;
+}
+
+.editor-body {
+    display: flex;
+    min-height: 220px;
+    padding: 12px 0;
+    overflow: auto;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.line-numbers {
+    color: #45546a;
+    text-align: right;
+    padding: 0 14px;
+    user-select: none;
+    white-space: pre;
+    border-right: 1px solid #192332;
+}
+
+#code {
+    padding-left: 16px;
+    color: #a9c3df;
+    white-space: pre;
+}
+
+.kw { color: #c792ea; }
+.fn { color: #82aaff; }
+.str { color: #c3e88d; }
+.num { color: #f78c6c; }
+.cm { color: #637b91; }
+.prop { color: #89ddff; }
+
+.editor-footer {
+    display: flex;
+    gap: 20px;
+    padding: 9px 12px;
+    color: #60748c;
+    border-top: 1px solid #202b3b;
+    font-size: 9px;
+}
+
+#editor-status {
+    margin-left: auto;
+    color: #56cba0;
+}
+
+.bottom {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 17px 0 4px;
+    color: #516b87;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .screen {
+        padding: 12px;
+    }
+
+    .flower-frame {
+        height: 330px;
+    }
+
+    #ascii-art {
+        font-size: 4px;
+    }
+
+    .editor-body {
+        font-size: 9px;
+    }
+
+    .status {
+        font-size: 7px;
+    }
+}
+
+/* Movimento vivo da rosa */
+
+#ascii-art {
+    animation: roseBreath 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes roseBreath {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px #168dff);
+    }
+
+    50% {
+        transform: scale(1.035);
+        filter: drop-shadow(0 0 18px #168dff);
+    }
+}
+
+/* Caracteres brilhando em ondas */
+
+.glyph {
+    animation: glyphGlow 3s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes glyphGlow {
+    0%, 100% {
+        opacity: .65;
+        text-shadow: 0 0 2px currentColor;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 9px currentColor,
+                     0 0 15px #168dff;
+    }
+}
+
+/* Partículas flutuantes */
+
+.particle {
+    position: absolute;
+    z-index: 4;
+    color: #8adfff;
+    font-size: 13px;
+    pointer-events: none;
+    text-shadow: 0 0 10px #168dff;
+    animation: particleFloat var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(10px) rotate(0deg);
+        opacity: .15;
+    }
+
+    50% {
+        transform: translateY(-35px) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+/* Linhas de código aparecendo */
+
+.code-line {
+    animation: codeAppear .7s ease both;
+}
+
+@keyframes codeAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Brilho especial */
+
+.finished {
+    animation: roseBreath 4s ease-in-out infinite;
+}
+
+.editor {
+    box-shadow: 0 0 25px rgba(30, 130, 255, .08);
+    animation: editorGlow 5s ease-in-out infinite;
+}
+
+@keyframes editorGlow {
+    50% {
+        box-shadow: 0 0 30px rgba(30, 130, 255, .2);
+    }
+}

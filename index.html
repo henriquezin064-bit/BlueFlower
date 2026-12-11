@@ -1,0 +1,81 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Flower | A special creation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="screen">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">✿</span>
+                BLUE FLOWER
+            </div>
+            <div class="status">
+                <span class="status-dot"></span>
+                RENDERING ART
+            </div>
+        </header>
+
+        <section class="art-section">
+            <div class="art-heading">
+                <span>01 / DIGITAL ART</span>
+                <span>ASCII RENDER ENGINE</span>
+            </div>
+
+            <div class="flower-frame">
+                <div class="scanline"></div>
+                <div id="ascii-art" aria-label="Rosa azul formada por caracteres"></div>
+                <div class="corner corner-tl"></div>
+                <div class="corner corner-tr"></div>
+                <div class="corner corner-bl"></div>
+                <div class="corner corner-br"></div>
+            </div>
+
+            <div class="art-footer">
+                <span id="render-status">INITIALIZING...</span>
+                <span id="percentage">000%</span>
+            </div>
+        </section>
+
+        <section class="editor">
+
+            <div class="editor-title">
+                <div class="window-controls">
+                    <i></i><i></i><i></i>
+                </div>
+                <span>rose_renderer.js</span>
+                <span class="editor-language">JAVASCRIPT</span>
+            </div>
+
+            <div class="editor-body">
+                <div class="line-numbers" id="line-numbers"></div>
+                <pre id="code"></pre>
+            </div>
+
+            <div class="editor-footer">
+                <span>UTF-8</span>
+                <span>JavaScript</span>
+                <span id="editor-status">COMPILING...</span>
+            </div>
+
+        </section>
+
+        <footer class="bottom">
+            <span>CRAFTED WITH CARE</span>
+            <span>✦</span>
+            <span>BLUE FLOWER PROJECT</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
